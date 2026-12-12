@@ -14551,3 +14551,18 @@
 #app > p, #app > a { display: block; margin-top: 1rem; }
 #app:has(> h1) a { color: #254e78; text-decoration: underline; text-underline-offset: .2em; }
 .dark #app:has(> h1) a { color: var(--foreground); }
+
+/* Reserve the left text column for chapter headings beside the building. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #main:not(:has([aria-label="Highlights"])) h1:not(.sr-only) {
+    max-width: 17vw;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  #main:not(:has([aria-label="Highlights"])) h1 + p {
+    max-width: 17vw;
+    text-wrap: balance;
+    text-shadow: 0 0 3px var(--store-paper), 0 0 6px var(--store-paper);
+  }
+}
