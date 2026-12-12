@@ -11,6 +11,19 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 THEMES = ("pumpkin-hollow", "blueberry-cove")
+MENU_IDS = {
+    "pumpkin-hollow": {"spice-latte", "pumpkin-pie", "apple-cider", "maple-jar"},
+    "blueberry-cove": {"blueberry-latte", "blueberry-pie", "lemonade", "blueberry-jar"},
+}
+GOODS = {
+    "pumpkin-hollow": {"autumn-mug", "pumpkin-box"},
+    "blueberry-cove": {"coastal-mug", "cove-box"},
+}
+NOTICES = (
+    "LICENSE", "CREDITS.md", "ASSET_LICENSE.md", "licenses/THIRD_PARTY_NOTICES.txt",
+    "licenses/UI-history-LICENSE.md", "licenses/fraunces-OFL.txt",
+    "licenses/great-vibes-OFL.txt", "licenses/notoserifsc-OFL.txt",
+)
 RESPONSIVE_PHOTOS = {
     "pumpkin-hollow": ("spice-latte-small.png", "apple-cider-small.png"),
     "blueberry-cove": (
@@ -33,14 +46,31 @@ class LocalReferences(HTMLParser):
                     self.paths.append(unquote(target.path))
 
 
+def check_order_url(value):
+    if value == "":
+        return
+    try:
+        if isinstance(value, str) and re.fullmatch(r"https://[^\s\\]+", value, re.I):
+            target = urlsplit(value)
+            # Accessing port also checks its syntax and allowed range.
+            if target.hostname and "@" not in target.netloc and target.port != 0:
+                return
+    except ValueError:
+        pass
+    raise ValueError("Set orderUrl to a full https:// address without sign-in details or leave it empty.")
+
+
 def verify():
+    deliveries = {}
     for theme in THEMES:
         folder = ROOT / theme
-        manifest = json.loads((folder / "package-manifest.json").read_text())
+        if folder.is_symlink() or any(p.is_symlink() for p in folder.rglob("*")):
+            raise ValueError(f"Use regular files in the delivery: {theme}")
+        manifest = json.loads((folder / "package-manifest.json").read_text(encoding="utf-8"))
         listed = set()
         for entry in manifest["files"]:
             relative = Path(entry["file"])
-            if relative.is_absolute() or ".." in relative.parts:
+            if relative.anchor or ".." in relative.parts or "\\" in entry["file"]:
                 raise ValueError(f"Unsafe manifest path: {relative}")
             if entry["file"] in listed:
                 raise ValueError(f"Duplicate manifest path: {relative}")
@@ -49,24 +79,24 @@ def verify():
             if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
                 raise ValueError(f"Manifest mismatch: {theme}/{relative}")
         actual = {
-            str(p.relative_to(folder)) for p in folder.rglob("*")
-            if p.is_file() and p.name != "package-manifest.json"
+            p.relative_to(folder).as_posix() for p in folder.rglob("*")
+            if p.is_file() and p != folder / "package-manifest.json"
         }
         if actual != listed:
             raise ValueError(f"Unlisted or missing files: {theme}: {actual ^ listed}")
         for name in ("index.html", "app.js", "style.css", "shop-config.js",
-                     "assets/model-data.js", "README.html", "PROVENANCE.html"):
-            if name not in listed:
-                raise ValueError(f"Missing required file: {theme}/{name}")
-        payload = (folder / "assets/model-data.js").read_text().split(
+                     "assets/model-data.js", "README.html", "PROVENANCE.html", *NOTICES):
+            if name not in listed or not (folder / name).stat().st_size:
+                raise ValueError(f"Missing or empty required file: {theme}/{name}")
+        payload = (folder / "assets/model-data.js").read_text(encoding="utf-8").split(
             "window.LITTLE_STOREFRONTS_MODELS = ", 1
         )[1].strip().removesuffix(";")
         models = json.loads(payload)
-        if len(models) != 7:
-            raise ValueError(f"Expected seven embedded models in {theme}")
+        model_ids = {"building"} | MENU_IDS[theme] | GOODS[theme]
+        expected = {f"./assets/models/{item}.glb" for item in model_ids}
+        if set(models) != expected:
+            raise ValueError(f"Unexpected or missing models in {theme}: {set(models) ^ expected}")
         for name, value in models.items():
-            if not re.fullmatch(r"\./assets/models/[a-z0-9-]+\.glb", name):
-                raise ValueError(f"Unexpected embedded model path: {name}")
             if not value.startswith("data:") or ";base64," not in value:
                 raise ValueError(f"Model must be embedded: {name}")
             data = base64.b64decode(value.split(",", 1)[1], validate=True)
@@ -81,32 +111,41 @@ def verify():
                     raise ValueError(f"External model resource: {name}")
         for html in folder.glob("*.html"):
             references = LocalReferences()
-            references.feed(html.read_text())
+            references.feed(html.read_text(encoding="utf-8"))
             for path in references.paths:
                 resolved = (html.parent / path).resolve()
                 if not resolved.is_relative_to(folder.resolve()) or not resolved.is_file():
                     raise ValueError(f"Missing or unsafe HTML reference: {theme}/{path}")
-        config = json.loads((folder / "shop-config.js").read_text().split(
+        config = json.loads((folder / "shop-config.js").read_text(encoding="utf-8").split(
             "window.SHOP_CONFIG = ", 1
         )[1].strip().removesuffix(";"))
+        check_order_url(config.get("orderUrl"))
+        ids = [item["id"] for item in config["menu"]]
+        if len(ids) != len(MENU_IDS[theme]) or set(ids) != MENU_IDS[theme]:
+            raise ValueError(f"Keep the four original menu IDs in {theme}/shop-config.js")
         for item in config["menu"]:
-            image = folder / item["image"]
-            if not image.resolve().is_relative_to(folder.resolve()) or not image.is_file():
-                raise ValueError(f"Missing menu photo: {theme}/{item['image']}")
-        # The existing bundle selects these dynamically through image srcset.
-        for name in RESPONSIVE_PHOTOS[theme]:
+            price = item.get("price")
+            if type(price) not in (int, float) or not 0 <= price <= 10_000:
+                raise ValueError(f"Use a numeric USD price for {item['id']} in {theme}/shop-config.js")
+            image = item["image"]
+            if image not in listed or not re.fullmatch(r"assets/photos/[a-z0-9_-]+\.(png|jpe?g|webp)", image, re.I):
+                raise ValueError(f"Missing or invalid menu photo: {theme}/{image}")
+        photos = {f"{item}.png" for item in {"building", "garden"} | GOODS[theme]}
+        for name in photos.union(RESPONSIVE_PHOTOS[theme]):
             if f"assets/photos/{name}" not in listed:
-                raise ValueError(f"Missing responsive photo: {theme}/{name}")
+                raise ValueError(f"Missing photo: {theme}/{name}")
         for p in folder.rglob("*"):
             if p.is_file() and (p.suffix in (".tsx", ".ts", ".blend", ".map") or p.name.startswith(".env")):
                 raise ValueError(f"Unexpected development file: {p}")
+        deliveries[theme] = sorted(listed | {"package-manifest.json"})
         print(f"{theme}: {len(listed)} delivered files verified")
     for name in ("README.md", "README.zh-CN.md", "CREDITS.md", "ASSET_LICENSE.md"):
-        for link in re.findall(r"\]\(([^)]+)\)", (ROOT / name).read_text()):
+        for link in re.findall(r"\]\(([^)]+)\)", (ROOT / name).read_text(encoding="utf-8")):
             target = urlsplit(link)
             if not target.scheme and not target.netloc and target.path:
                 if not (ROOT / unquote(target.path)).exists():
                     raise ValueError(f"Broken documentation link: {name}: {link}")
+    return deliveries
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ sys.dont_write_bytecode = True
 
 from check import ROOT, THEMES, verify
 
-verify()
+deliveries = verify()
 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
 destination = ROOT / "out" / f"0.1.0-{stamp}"
 destination.mkdir(parents=True)
@@ -17,9 +17,8 @@ checksums = []
 for theme in THEMES:
     archive = destination / f"{theme}-v0.1.0.zip"
     with ZipFile(archive, "x", compression=ZIP_DEFLATED, compresslevel=9) as zipped:
-        for file in sorted((ROOT / theme).rglob("*")):
-            if file.is_file():
-                zipped.write(file, file.relative_to(ROOT))
+        for name in deliveries[theme]:
+            zipped.write(ROOT / theme / name, f"{theme}/{name}")
     with ZipFile(archive) as zipped:
         if zipped.testzip() is not None:
             raise ValueError(f"Archive verification failed: {archive.name}")
