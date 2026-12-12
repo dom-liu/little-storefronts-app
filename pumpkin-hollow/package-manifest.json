@@ -22,13 +22,13 @@
     },
     {
       "file": "PROVENANCE.html",
-      "bytes": 1342,
-      "sha256": "2d82b5dec4a40dccd45ecd9120703e53191e2706f02067d0fb7343ece85fd61d"
+      "bytes": 2245,
+      "sha256": "d6930b7433e077813bcbfad7e93521e7c98031adebd1248626c234393230fb99"
     },
     {
       "file": "README.html",
-      "bytes": 2563,
-      "sha256": "7893edb6e2a76d05fe4f29650a2cd4982e03ed99b67c898c571e8350d095d1f4"
+      "bytes": 3216,
+      "sha256": "4a0b6aa4220779a4de7ff77880a7f9ca1b8580f9746a6421d6376b1ab7725044"
     },
     {
       "file": "app.js",

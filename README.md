@@ -24,17 +24,18 @@ Each theme folder is a complete, independent website. Keep its files together.
 The package is designed to support opening `index.html` directly, but `file://`
 behavior still needs manual verification in your browser. Static HTTP is the
 verified preview path. For example, if Python is installed, run this from the
-repository folder:
+extracted repository folder, or from the parent directory of the two theme folders.
+Use the theme folder itself for a single ZIP and open [the local root](http://127.0.0.1:8765/) instead.
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Then visit [Pumpkin Hollow](http://localhost:8000/pumpkin-hollow/) or
-[Blueberry Cove](http://localhost:8000/blueberry-cove/).
+From the repository root, visit [Pumpkin Hollow](http://127.0.0.1:8765/pumpkin-hollow/) or
+[Blueberry Cove](http://127.0.0.1:8765/blueberry-cove/).
 
 Individual theme ZIPs can also be attached to
-[GitHub Releases](https://github.com/dom-liu/little-storefronts/releases).
+[GitHub Releases](https://github.com/dom-liu/little-storefronts-app/releases).
 Release attachments are separate from GitHub's complete repository ZIP; a release
 is not automatically published by this repository.
 
@@ -48,7 +49,7 @@ Edit **`shop-config.js`** inside either theme, save and refresh the page:
 | `hours` | Opening-hours popover |
 | `hero`, `story` | Three hero lines and story paragraphs |
 | `menu` | Four product names, numeric USD prices, descriptions and photo paths |
-| `orderUrl` | Optional external HTTPS ordering link; leave empty to hide |
+| `orderUrl` | Optional public HTTPS ordering link. Leave empty to hide it. |
 
 Keep the existing menu IDs and valid JavaScript syntax. Replace photos in
 `assets/photos/` using the same filenames, or change their configured paths.
@@ -80,6 +81,9 @@ verified. The application uses English copy; this repository also has a Chinese 
 Shops, products and USD prices are fictional. Favorites, bags and preview receipts
 stay on the device. They do not place orders or charge money. An optional external
 ordering link does not connect the demonstration bag to an ordering service.
+Never put passwords or keys in this public configuration. Browser storage can
+be cleared or blocked. A different shop name, browser profile or local server
+address can make a saved bag appear empty.
 
 ## Hosting and packaging
 
@@ -87,7 +91,7 @@ Upload **one complete theme folder** to a static web host, preserving all relati
 paths. It needs no server functions or build command. Nothing is deployed by cloning
 or opening this project.
 
-Maintainers with Python can verify files and create the two download ZIPs:
+Maintainers with Python 3.9 or later can verify files and create the two download ZIPs:
 
 ```sh
 python3 scripts/check.py

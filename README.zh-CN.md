@@ -22,16 +22,17 @@
 每个主题文件夹都是一套独立网站，文件要放在一起，不要只复制 HTML。
 包的结构考虑了直接打开 `index.html` 的使用方式，但双击打开的 `file://` 兼容性
 仍需在你的浏览器中手动验证。已验证的方式是通过静态 HTTP 服务打开。
-如果电脑装有 Python，可以在仓库目录运行：
+如果电脑装有 Python，可在解压后的仓库目录运行以下命令。单独下载某个主题时，
+在含 `index.html` 的目录运行同一命令，然后访问[本地首页](http://127.0.0.1:8765/)。
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-然后打开 [南瓜小镇](http://localhost:8000/pumpkin-hollow/)
-或 [蓝莓海湾](http://localhost:8000/blueberry-cove/)。
+从仓库目录启动时，打开 [南瓜小镇](http://127.0.0.1:8765/pumpkin-hollow/)
+或 [蓝莓海湾](http://127.0.0.1:8765/blueberry-cove/)。
 
-两套独立 ZIP 也可通过 [GitHub Releases](https://github.com/dom-liu/little-storefronts/releases)
+两套独立 ZIP 也可通过 [GitHub Releases](https://github.com/dom-liu/little-storefronts-app/releases)
 分发；Release 附件与 GitHub 的完整仓库 ZIP 不同。本仓库不会自动发布 Release。
 
 ## 修改内容
@@ -62,13 +63,15 @@ python3 -m http.server 8000
 
 店铺、商品与美元价格都是演示。收藏、购物袋和预览小票只保存在本地，
 不会产生真实订单或扣款。外部点单链接不会自动接收演示购物袋的商品。
+配置文件可被访客读取，请勿填写密码或密钥。浏览器可能禁用或清除本地存储，
+更改店名、浏览器档案或本地服务地址也可能使之前的购物袋看起来为空。
 
 ## 部署与单独打包
 
 把任意一个**完整主题文件夹**上传到静态网页托管服务，保持相对路径即可。
 不需要服务器函数或构建命令；下载和打开本项目不会自动部署。
 
-维护者可使用 Python 检查文件并生成两套独立 ZIP：
+维护者可使用 Python 3.9 或更高版本检查文件并生成两套独立 ZIP：
 
 ```sh
 python3 scripts/check.py
