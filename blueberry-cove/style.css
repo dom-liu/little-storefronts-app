@@ -14534,3 +14534,20 @@
   [data-storefront="pumpkin"] aside[aria-label="Highlights"] > div:has(> a[aria-label]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   [data-storefront="pumpkin"] aside[aria-label="Highlights"] { padding: 12px; }
 }
+
+/* Only the startup message and configuration errors have a direct heading. */
+#app:has(> h1) {
+  max-width: 36rem;
+  margin: 10vh auto;
+  padding: 2rem;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#app > h1 { font: 2rem/1.2 "Studio Display", Georgia, serif; }
+#app > p, #app > a { display: block; margin-top: 1rem; }
+#app:has(> h1) a { color: #254e78; text-decoration: underline; text-underline-offset: .2em; }
+.dark #app:has(> h1) a { color: var(--foreground); }

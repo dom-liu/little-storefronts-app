@@ -32,8 +32,8 @@
     },
     {
       "file": "app.js",
-      "bytes": 1688621,
-      "sha256": "2544d4dee6a20120f35fc8aba44b0474979437a264b9f3d8e79342cd5d4a3750"
+      "bytes": 1688766,
+      "sha256": "fbe7da42d00a0d6a0b84500f8dddb60edd7f4ca865f8a83b4bec1351101d6010"
     },
     {
       "file": "assets/model-data.js",
@@ -132,8 +132,8 @@
     },
     {
       "file": "style.css",
-      "bytes": 850395,
-      "sha256": "57eab41b60ce432786325241219b1bfbc9e62c637918225ad4be368c93fc9cbb"
+      "bytes": 850979,
+      "sha256": "641e0484eb3148573ba781d4e1f6c2efc5dcacc199250f650041534333becb26"
     }
   ],
   "distributionVersion": "0.1.0",
