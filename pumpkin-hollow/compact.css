@@ -1,0 +1,26 @@
+/* Keep each of the five links within the header, including at 320px. */
+@media (max-width: 40rem) {
+  #app header:has(nav[aria-label="Primary"]) {
+    row-gap: 0.5rem;
+  }
+  #app header nav[aria-label="Primary"] {
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  #app header nav[aria-label="Primary"] a {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 48px;
+    padding-inline: clamp(0.25rem, 4vw - 0.5rem, 0.75rem);
+  }
+  #app header nav[aria-label="Primary"] + div {
+    justify-content: space-between;
+    width: 100%;
+  }
+  #app header nav[aria-label="Primary"] + div > :is(a, button) {
+    min-width: 44px;
+    min-height: 48px;
+  }
+}

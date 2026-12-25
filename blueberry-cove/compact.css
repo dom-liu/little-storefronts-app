@@ -1,0 +1,27 @@
+/* The shop name and subtitle share a grid row with motion and saved items. */
+@media (max-width: 40rem) {
+  #app header > a:first-child,
+  #app header > a:first-child > span {
+    min-width: 0;
+  }
+  #app header > a:first-child > span > span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  #app header nav[aria-label="Primary"] > ul {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+  }
+  #app header nav[aria-label="Primary"] a {
+    min-width: 44px;
+    min-height: 48px;
+    justify-content: center;
+    padding-inline: clamp(0.1875rem, 4vw - 0.625rem, 0.75rem);
+    letter-spacing: 0.02em;
+  }
+  #app header nav[aria-label="Primary"] a > span {
+    inset-inline: 0.375rem;
+  }
+}

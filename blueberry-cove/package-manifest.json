@@ -3,7 +3,8 @@
   "version": 1,
   "status": "static-community-demo",
   "builtAt": "2026-10-21T14:14:49.530Z",
-  "fileProtocolBrowserAcceptance": "manual-check-required",
+  "fileProtocolBrowserAcceptance": "offline-smoke-tested",
+  "fileProtocolScope": "macOS, Chromium 156, Firefox 157 and WebKit 27.2, extracted ZIP, menu, add a drink, bag and guide. Other browser settings may vary.",
   "files": [
     {
       "file": "ASSET_LICENSE.md",
@@ -101,14 +102,19 @@
       "sha256": "701bce0206aa8aa21b17cbd52544a379b89a5cba891b19c276aad6d7f39bb2db"
     },
     {
+      "file": "compact.css",
+      "bytes": 743,
+      "sha256": "b36f759eb6f97b402082f641b00c74af0b08e11718cbe9f624ffbc42113fec5e"
+    },
+    {
       "file": "favicon.svg",
       "bytes": 269,
       "sha256": "08bd9572ad70a7d09e2aa30f9a96dba0da62fffa8b1c9d9175f1ee0969937f1f"
     },
     {
       "file": "index.html",
-      "bytes": 736,
-      "sha256": "e1baf7fd6afd42e786aa4a1a819b79f2af2d27716ff32cdeab0833bd16b3972e"
+      "bytes": 798,
+      "sha256": "3081cc26b67d2daa21a2a40ae331ca728345684add57e61431f5ac445787f45a"
     },
     {
       "file": "licenses/THIRD_PARTY_NOTICES.txt",
@@ -147,7 +153,7 @@
     }
   ],
   "distributionVersion": "0.1.0",
-  "distributionPreparedAt": "2026-10-24T09:48:27.047088+00:00",
+  "distributionPreparedAt": "2026-12-24T22:33:03.191167+00:00",
   "distributionNotes": "Identical per-package license copies consolidated with all notice texts retained; duplicate standalone GLBs omitted; responsive thumbnails retained.",
   "presentationRefinement": {
     "date": "2026-10-24",

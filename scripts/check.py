@@ -37,8 +37,14 @@ class LocalReferences(HTMLParser):
     def __init__(self):
         super().__init__()
         self.paths = []
+        self.scripts = []
+        self.stylesheets = []
 
     def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.scripts.append(dict(attrs))
+        if tag == "link" and dict(attrs).get("rel") == "stylesheet":
+            self.stylesheets.append(dict(attrs).get("href"))
         for name, value in attrs:
             if name in ("src", "href") and value:
                 target = urlsplit(value)
@@ -84,7 +90,7 @@ def verify():
         }
         if actual != listed:
             raise ValueError(f"Unlisted or missing files: {theme}: {actual ^ listed}")
-        for name in ("index.html", "app.js", "style.css", "shop-config.js",
+        for name in ("index.html", "app.js", "style.css", "compact.css", "shop-config.js",
                      "assets/model-data.js", "README.html", "PROVENANCE.html", *NOTICES):
             if name not in listed or not (folder / name).stat().st_size:
                 raise ValueError(f"Missing or empty required file: {theme}/{name}")
@@ -112,6 +118,15 @@ def verify():
         for html in folder.glob("*.html"):
             references = LocalReferences()
             references.feed(html.read_text(encoding="utf-8"))
+            if html.name == "index.html":
+                if references.stylesheets != ["./style.css", "./compact.css"]:
+                    raise ValueError(f"Missing compact navigation styles: {theme}")
+                scripts = references.scripts
+                order = ["./shop-config.js", "./assets/model-data.js", "./app.js"]
+                if [script.get("src") for script in scripts] != order or any(
+                    "defer" not in script or "async" in script for script in scripts
+                ):
+                    raise ValueError(f"Keep deferred config, model and app scripts in order: {theme}")
             for path in references.paths:
                 resolved = (html.parent / path).resolve()
                 if not resolved.is_relative_to(folder.resolve()) or not resolved.is_file():

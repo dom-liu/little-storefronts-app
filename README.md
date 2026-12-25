@@ -21,9 +21,11 @@ is needed to use them.
 3. Open `README.html` for the illustrated guide and `index.html` for the storefront.
 
 Each theme folder is a complete, independent website. Keep its files together.
-The package is designed to support opening `index.html` directly, but `file://`
-behavior still needs manual verification in your browser. Static HTTP is the
-verified preview path. For example, if Python is installed, run this from the
+You can open `index.html` directly. In an offline check on macOS, Chromium 156,
+Firefox 157 and WebKit 27.2 opened both extracted ZIPs via `file://`. Each could
+open the menu, add a drink, show the bag and open the guide. File access and
+storage settings vary by browser. If your browser blocks local files, try HTTP.
+With Python installed, run this from the
 extracted repository folder, or from the parent directory of the two theme folders.
 Use the theme folder itself for a single ZIP and open [the local root](http://127.0.0.1:8765/) instead.
 
