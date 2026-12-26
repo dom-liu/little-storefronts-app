@@ -12,7 +12,8 @@ The theme artwork uses AI-assisted concept images, Tencent Hunyuan 3D V3.1 and
 subsequent Blender/GLB optimization, including authored procedural objects.
 AI generation and attribution do not establish originality or third-party permission.
 
-These packages retain the original exported runtime. Each includes a PROVENANCE.html and
+The exported React Three Fiber frame loop uses the bundled Three.js r186 Timer
+for both the shop and product views. Each package includes PROVENANCE.html and
 runtime dependency notices under licenses/. React, React Router, Three.js, React
 Three Fiber, Motion, Zustand, next-themes, Lucide, Astryx, StyleX and the embedded
 fonts retain their respective licenses. The font OFL notices are included.

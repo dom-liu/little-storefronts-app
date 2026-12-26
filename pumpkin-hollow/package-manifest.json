@@ -13,8 +13,8 @@
     },
     {
       "file": "CREDITS.md",
-      "bytes": 1505,
-      "sha256": "05551bdb19c68ee4bf2512bd03eb1c6f318c4b063d5cf777a5b1d25d9def8ee4"
+      "bytes": 1574,
+      "sha256": "1acf4f04e40fe5b5d9e35689cf87b6b665b95e461b1839c1b545cda9abe5945f"
     },
     {
       "file": "LICENSE",
@@ -33,8 +33,8 @@
     },
     {
       "file": "app.js",
-      "bytes": 1689177,
-      "sha256": "c775621abf9ca4edfb811c3040b7192afad865498a9ea41123fa58473368b506"
+      "bytes": 1689215,
+      "sha256": "14735dcdfc36f1899e103aeb84f2c0bde3048838ae815ceb882b2d723dfcc22f"
     },
     {
       "file": "assets/fonts/fraunces-latin.woff2",
@@ -108,8 +108,8 @@
     },
     {
       "file": "compact.css",
-      "bytes": 12529,
-      "sha256": "de16462d11010579aca1395e778824b3a58496ea21562bc77372d7abe0e450e5"
+      "bytes": 12637,
+      "sha256": "032be11ec122938b788f349c215041d7464716616f95753a1ce03e9ccf28eb12"
     },
     {
       "file": "counter.js",

@@ -84,6 +84,10 @@ python3 scripts/package.py
 ZIP 和 `SHA256SUMS.txt` 会放在忽略提交的 `out/` 中，已有包不会被覆盖。
 这两个命令不会部署网站或发布 Release。
 
+两套 3D 场景都使用包内的 `THREE.Timer`。如果恢复了旧版 r186 成品和对应的清单，
+打包前运行 `python3 scripts/storefront_timer.py`。脚本会核对两套成品的帧循环，
+跳过已完成迁移的文件。导出代码结构变化时，请先检查计时逻辑。
+
 ## 授权与致谢
 
 根目录 [MIT](LICENSE) 适用于本项目自有的文档与配置；构建后的运行代码保留

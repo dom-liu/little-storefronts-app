@@ -9,8 +9,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parent.parent
-THEMES = ("pumpkin-hollow", "blueberry-cove")
+from storefront_timer import ROOT, THEMES, verify_timer
+
 MENU_IDS = {
     "pumpkin-hollow": {"spice-latte", "pumpkin-pie", "apple-cider", "maple-jar"},
     "blueberry-cove": {"blueberry-latte", "blueberry-pie", "lemonade", "blueberry-jar"},
@@ -94,6 +94,7 @@ def verify():
                      "assets/model-data.js", "README.html", "PROVENANCE.html", *NOTICES):
             if name not in listed or not (folder / name).stat().st_size:
                 raise ValueError(f"Missing or empty required file: {theme}/{name}")
+        verify_timer((folder / "app.js").read_text(encoding="utf-8"))
         payload = (folder / "assets/model-data.js").read_text(encoding="utf-8").split(
             "window.LITTLE_STOREFRONTS_MODELS = ", 1
         )[1].strip().removesuffix(";")

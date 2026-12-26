@@ -103,6 +103,11 @@ python3 scripts/package.py
 Versioned ZIPs and `SHA256SUMS.txt` appear under ignored `out/`. Existing deliveries
 are kept. These commands do not deploy a website or publish a Release.
 
+The exported 3D scenes use the bundled `THREE.Timer`. When restoring an older
+r186 export with its matching manifest, run `python3 scripts/storefront_timer.py`
+before packaging. It checks the exact frame loop in each theme and leaves an
+already migrated build unchanged. A different export needs a fresh review.
+
 ## License and credits
 
 The root [MIT license](LICENSE) applies to project-owned documentation and
