@@ -16,6 +16,8 @@ is needed to use them.
 
 ## Download and open
 
+In the full repository, open [both storefronts](index.html) to switch shops without losing either demo bag. A reload clears both bags. Each standalone ZIP works on its own. Tap the building to cycle through the four specials, or choose **Rotate shop** for the 3D scene. **Explore** also opens the original tour. No contact information or payment is required.
+
 1. Choose **Code → Download ZIP** on GitHub, then extract the entire archive.
 2. Open either `pumpkin-hollow/` or `blueberry-cove/`.
 3. Open `README.html` for the illustrated guide and `index.html` for the storefront.
@@ -83,9 +85,7 @@ verified. The application uses English copy; this repository also has a Chinese 
 Shops, products and USD prices are fictional. Favorites, bags and preview receipts
 stay on the device. They do not place orders or charge money. An optional external
 ordering link does not connect the demonstration bag to an ordering service.
-Never put passwords or keys in this public configuration. Browser storage can
-be cleared or blocked. A different shop name, browser profile or local server
-address can make a saved bag appear empty.
+Never put passwords or keys in this public configuration. Reloading the page clears the demo bag and receipt. Favorites use local browser storage when available.
 
 ## Hosting and packaging
 

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Little Storefronts · Two offline shops</title>
+<link rel="icon" href="blueberry-cove/favicon.svg">
+<style>
+@font-face{font-family:Geist;src:url(blueberry-cove/assets/fonts/geist-sans-e1f671c.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{background:#e6f3f4;color:#22345c;margin:0;font:620 1rem/1.3 Geist,system-ui,sans-serif;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+body[data-theme="pumpkin"]{background:#fff0d7;color:#4d291d}
+nav{display:flex;gap:clamp(.8rem,3vw,2rem);padding:.35rem 5vw 0;flex-wrap:wrap}
+button{font:inherit;border:none;background:none;color:inherit;padding:0;min-height:44px;border-bottom:2px solid transparent;cursor:pointer}
+button[aria-pressed="true"]{border-color:currentColor}
+button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+iframe{width:100%;height:100%;border:0}
+@media(max-width:32rem){nav{justify-content:center;font-size:.91rem}}
+@media(prefers-color-scheme:dark){body{background:#102233;color:#eef9ff}body[data-theme="pumpkin"]{background:#301b14;color:#ffead3}}
+</style>
+</head>
+<body>
+<nav aria-label="Choose a storefront">
+<button type="button" aria-pressed="true" aria-controls="coast">Blueberry Cove</button>
+<button type="button" aria-pressed="false" aria-controls="pumpkin">Pumpkin Hollow</button>
+</nav>
+<iframe title="Blueberry Cove" id="coast" src="blueberry-cove/index.html"></iframe>
+<iframe title="Pumpkin Hollow" id="pumpkin" data-src="pumpkin-hollow/index.html" hidden></iframe>
+<noscript><a href="blueberry-cove/README.html">Blueberry Cove</a><a href="pumpkin-hollow/README.html">Pumpkin Hollow</a></noscript>
+<script>
+const choices=document.querySelectorAll("nav button");
+for(const choice of choices)choice.addEventListener("click",()=>{
+    for(const control of choices) {
+        const frame=document.getElementById(control.getAttribute("aria-controls"));
+        control.setAttribute("aria-pressed",String(control===choice));
+        frame.hidden=control!==choice;
+        if(!frame.hidden) {
+            document.body.dataset.theme=frame.id;
+            if(!frame.hasAttribute("src"))frame.src=frame.dataset.src;
+        }
+    }
+});
+</script>
+</body>
+</html>

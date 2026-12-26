@@ -28,13 +28,23 @@
     },
     {
       "file": "README.html",
-      "bytes": 3216,
-      "sha256": "4a0b6aa4220779a4de7ff77880a7f9ca1b8580f9746a6421d6376b1ab7725044"
+      "bytes": 3496,
+      "sha256": "ea0026f4228df8f7f23c578692b91870998ff7818e21214d341a218c644ae6ac"
     },
     {
       "file": "app.js",
-      "bytes": 1688658,
-      "sha256": "632df0f8602ba015935a0aa9ee269971d79b157f65569e1fed887686dcc2cf74"
+      "bytes": 1689177,
+      "sha256": "c775621abf9ca4edfb811c3040b7192afad865498a9ea41123fa58473368b506"
+    },
+    {
+      "file": "assets/fonts/fraunces-latin.woff2",
+      "bytes": 66516,
+      "sha256": "40f5cee2b964d44d93d531e941326d05ff710ccd640585ca4f46e52a8da9cf25"
+    },
+    {
+      "file": "assets/fonts/geist-sans-e1f671c.woff2",
+      "bytes": 69760,
+      "sha256": "2ffebe993e969069a9789d15164b7715d42491b5835516c5e3b935d5f81b05f1"
     },
     {
       "file": "assets/model-data.js",
@@ -93,8 +103,13 @@
     },
     {
       "file": "compact.css",
-      "bytes": 703,
-      "sha256": "d474b56499d7a1ddcc889b4859cdaaf7ac7a175a96a4b6847d8ae7ce42335171"
+      "bytes": 10983,
+      "sha256": "01353ce1851a3752966b6b5c6bf8b0c062005f6312b59f7ee905db8f891c3aec"
+    },
+    {
+      "file": "counter.js",
+      "bytes": 14897,
+      "sha256": "c8009e0d11592422808d161b6cff29e4480de467a667019140ad5842de1e0001"
     },
     {
       "file": "favicon.svg",
@@ -103,8 +118,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 798,
-      "sha256": "571bc8fb4a27b02ae1df4ebd2facee3a3b79bbc65fce510f92bbfab2cc425187"
+      "bytes": 840,
+      "sha256": "71ffe719bfde11ec42a154bd10e9279d4e6ee2d06c0c151517cc22ad79296d1d"
     },
     {
       "file": "licenses/THIRD_PARTY_NOTICES.txt",
@@ -120,6 +135,11 @@
       "file": "licenses/fraunces-OFL.txt",
       "bytes": 4391,
       "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b"
+    },
+    {
+      "file": "licenses/geist-OFL.txt",
+      "bytes": 4383,
+      "sha256": "c683bfbcc7e087f5d37a54ef628f10387c451a83ddc459b151403a164ac46c90"
     },
     {
       "file": "licenses/great-vibes-OFL.txt",

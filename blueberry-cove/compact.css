@@ -1,27 +1,176 @@
 /* The shop name and subtitle share a grid row with motion and saved items. */
 @media (max-width: 40rem) {
-  #app header > a:first-child,
-  #app header > a:first-child > span {
+  #app header:not(.counter-head) > a:first-child,
+  #app header:not(.counter-head) > a:first-child > span {
     min-width: 0;
   }
-  #app header > a:first-child > span > span {
+  #app header:not(.counter-head) > a:first-child > span > span {
     white-space: normal;
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
-  #app header nav[aria-label="Primary"] > ul {
+  #app header:not(.counter-head) nav[aria-label="Primary"] > ul {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0;
   }
-  #app header nav[aria-label="Primary"] a {
+  #app header:not(.counter-head) nav[aria-label="Primary"] a {
     min-width: 44px;
     min-height: 48px;
     justify-content: center;
     padding-inline: clamp(0.1875rem, 4vw - 0.625rem, 0.75rem);
     letter-spacing: 0.02em;
   }
-  #app header nav[aria-label="Primary"] a > span {
+  #app header:not(.counter-head) nav[aria-label="Primary"] a > span {
     inset-inline: 0.375rem;
   }
 }
+@font-face {
+    font-family: "Counter Geist";
+    src: url("./assets/fonts/geist-sans-e1f671c.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Counter Fraunces";
+    src: url("./assets/fonts/fraunces-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Shared offline storefront. Keep the model viewer and the original tour intact. */
+.counter {
+    --paper: #e6f3f4;
+    --ink: #22345c;
+    --accent: #3e4892;
+    --text: #36455e;
+    --line: color-mix(in srgb,var(--ink) 22%,transparent);
+    --display: "Counter Fraunces", Georgia, serif;
+    min-height: 100dvh;
+    background:var(--paper);
+    color:var(--ink);
+    font: 480 1rem/1.48 "Counter Geist",system-ui,sans-serif;
+    overflow-wrap:anywhere;
+}
+.counter[data-storefront="pumpkin"] {--paper:#fff0d7;--ink:#4d291d;--text:#633f2b;--accent:#993f1e}
+.dark .counter {--paper:#102233;--ink:#eef9ff;--text:#d0e1ee;--accent:#414eae}
+.dark .counter[data-storefront="pumpkin"]{--paper:#301b14;--ink:#ffead3;--text:#ffd4b3;--accent:#ad4620}
+.counter :where(h1,h2,p,figure){margin:0}
+.counter a,.counter button,.counter summary{color:inherit;font:inherit;cursor:pointer;display:inline-flex;min-height:44px;align-items:center;justify-content:center;text-decoration:none}
+.counter :is(a,button,summary):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.counter :is(a,button,summary):hover,.counter .counter-link{text-decoration:underline;text-underline-offset:4px}
+.counter button:disabled{cursor:default;opacity:.65;text-decoration:none}
+.counter-head,.counter-head nav,.counter-picker,.counter-actions,.counter-total,.counter-step,.counter-line {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.35rem}
+.counter-head,.counter-actions,.counter-total,.counter-line{justify-content:space-between}
+.counter-head {position:relative;z-index:2;padding:.8rem 5vw;gap:.4rem 1rem;color:var(--text);font-weight:600}
+.counter-head nav {gap:1.5rem}
+ #app header.counter-head nav[aria-label="Primary"]{width:auto;justify-content:flex-start}
+ #app header.counter-head nav[aria-label="Primary"] a{padding-inline:0}
+.counter-head details {position:relative}
+.counter-head summary::after{content:"⌄";margin-inline-start:.5em;line-height:1}
+.counter-head summary::-webkit-details-marker{display:none}
+.counter-pop {position:absolute;top:100%;left:-4rem;display:grid;width:min(17rem,90vw);padding:1rem;border:1px solid var(--line);border-radius:1rem;box-shadow:0 12px 35px #0002;background:var(--paper);max-height:66dvh;overflow:auto}
+.counter-pop p {font-weight:430;padding-block:.6rem;border-block:1px solid var(--line)}
+.counter-home {max-width:1480px;margin:auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:5vw;align-items:center;padding:1.2rem 6vw 2.3rem;min-height:calc(100dvh - 76px)}
+.counter-scene {position:relative;display:grid;place-items:center;height:clamp(490px,82dvh,830px);min-width:0}
+.counter-building {height:100%;width:100%;touch-action:manipulation;border:0;background:transparent;padding:0}
+.counter-building img {display:block;width:100%;height:100%;object-fit:contain}
+.counter-scene figure[data-scene-kind="building"]{position:absolute;inset:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0}
+.counter-scene figure [role="img"]{min-height:0;height:100%}
+.counter .counter-rotate{position:absolute;left:0;top:0;font-size:.9rem;color:var(--text);text-decoration:underline;text-underline-offset:.2em}
+.counter-product {min-width:0;max-width:610px}
+#app .counter #main h1 {max-width:none;font:570 clamp(3.8rem,7.05vw,7.2rem)/.98 var(--display);letter-spacing:-.055em;text-wrap:balance;color:var(--ink)}
+.counter h2,.counter-actions strong {font:610 clamp(1.35rem,2.15vw,2rem)/1.14 var(--display);letter-spacing:-.035em;color:var(--ink)}
+.counter-picker {margin-top:1.15rem;border-bottom:1px solid var(--line);font-weight:610;gap:0 1.6rem}
+.counter-picker [aria-pressed="true"],.counter-picker [aria-current="page"]{border-bottom:2px solid currentColor}
+.counter-product .counter-picker a {margin-left:auto}
+.counter-feature {display:grid;grid-template-columns:minmax(5rem,30%) minmax(0,1fr);align-items:center;gap:1.2rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.counter-feature img {width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.counter-feature p,.counter-total {color:var(--text);margin-top:.5rem}
+.counter-actions {margin-block:1.4rem 1rem}
+.counter-actions strong {font-size:clamp(2rem,3vw,2.65rem)}
+.counter .counter-add {background:var(--accent);color:white;min-width:46%;min-height:3.45rem;border-radius:.9rem;padding:.65rem 1.1rem;font-weight:640;gap:.65rem;letter-spacing:-.01em}
+.counter .counter-add:focus-visible{outline-color:var(--ink)}
+.counter-add::before{content:"";width:1.25rem;height:1.25rem;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6'%3E%3Cpath d='M4 7h16l1 14H3L4 7ZM9 10V6a3 3 0 1 1 6 0v4'/%3E%3C/svg%3E")}
+.counter-total{font-size:.97rem}
+.counter-page {max-width:1250px;margin:auto;padding:clamp(1rem,5vw,4.8rem) 5vw}
+#app .counter #main .counter-page h1{margin-bottom:1.4rem;font-size:clamp(2.5rem,6vw,5rem)}
+.counter-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 5vw}
+.counter-grid article{display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid var(--line)}
+.counter-grid .counter-feature{border:none}
+.counter-grid .counter-actions {margin:0 0 1.3rem;gap:.55rem}
+.counter-grid .counter-actions strong {font-size:1.6rem}
+.counter-grid .counter-add{min-width:0}
+.counter:has(.counter-grid) .counter-head{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line)}
+.counter-bag{max-width:840px}
+#app .counter #main h1 + p {max-width:none; text-shadow:none}
+.counter-bag :is(h2,p){margin-block:.75rem}
+.counter-line{padding:1rem 0;border-bottom:1px solid var(--line)}
+.counter-line div:first-child{flex-grow:1;min-width:min(13rem,100%)}
+.counter-step{gap:.75rem}
+.counter-step button{border:1px solid var(--line);width:44px;border-radius:50%}
+.counter-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:51rem) {
+    .counter-home {grid-template-columns:100%;max-width:33rem;gap:.85rem;padding:0 5.4vw 1.35rem;min-height:0}
+    .counter-grid{grid-template-columns:100%}
+    .counter-head{padding:.25rem 5.4vw;gap:0 .6rem;font-size:clamp(.77rem,3.4vw,.95rem)}
+    .counter-head nav{gap:.95rem}
+    .counter-head details{position:static}
+    .counter-pop{left:5.4vw;width:min(17rem,89.2vw)}
+    .counter-scene{height:clamp(200px,min(39dvh,84vw),400px)}
+    .counter .counter-rotate{font-size:.76rem;top:auto;bottom:0;left:-.2rem}
+    #app .counter #main h1{text-align:center;font-size:clamp(2rem,9.5vw,3.3rem);line-height:1.06}
+    .counter-picker{font-size:.9rem;gap:0 1rem;margin-top:.35rem}
+    .counter-feature{padding:.88rem 0;gap:.8rem;grid-template-columns:29% minmax(0,1fr)}
+    .counter-feature :is(a,p){min-height:0}
+    .counter-feature p{font-size:.91rem;margin-top:.32rem}
+    .counter-actions{gap:.5rem;margin:.85rem 0 0}
+    .counter-total{font-size:.87rem;gap:.3rem}
+    .counter .counter-add{min-height:3.05rem;min-width:53%;padding:.55rem .82rem}
+    .counter-grid .counter-add {min-width:0;font-size:.91rem}
+    .counter-grid .counter-add::before {display:none}
+}
+@media (max-width:22rem){.counter-feature h2{font-size:1.22rem}.counter-actions strong{font-size:1.72rem}.counter-head nav{gap:.7rem}}
+@media (prefers-reduced-motion:reduce){.counter *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep the native scene controls and the counter switch in separate rows. */
+.counter-scene .counter-rotate[aria-pressed="true"] {
+    z-index:1;
+    top:0;
+    bottom:auto;
+    left:0;
+    padding-inline:.55rem;
+    color:var(--ink);
+    background:var(--paper);
+    border-radius:.5rem;
+}
+.counter-product .counter-picker {gap:0 clamp(.4rem,2vw,1.4rem)}
+.counter-page .counter-picker a {min-width:2.75rem;justify-content:center}
+.counter-picker button {min-width:2.75rem;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:23rem) {
+    .counter-product .counter-picker {justify-content:space-between}
+    .counter-product .counter-picker a {display:none}
+}
+/* The original product scene remains available beside a static, offline option. */
+.counter-detail .counter-scene > div:not(.counter-art) {width:100%;min-width:0}
+.counter-detail .counter-art {width:100%;height:100%;min-height:0}
+.counter-art img {width:100%;height:100%;object-fit:contain}
+.counter-detail .counter-product > .counter-add {width:100%}
+.counter-detail .counter-step {font-variant-numeric:tabular-nums}
+#app .counter #main .counter-detail h1 {font-size:clamp(3rem,5.8vw,5.8rem);margin:.5rem 0 1rem;line-height:1}
+.counter-product .counter-blurb {color:var(--text);font-size:1.063rem;line-height:1.6}
+.counter-more {display:flex;align-items:flex-start;gap:1.1rem;margin-top:1.65rem;border-block-start:1px solid var(--line);padding-top:1.1rem}
+.counter-more a {flex:1;display:grid;justify-items:center;text-align:center;gap:.4rem;font-size:.85rem}
+.counter-more img {width:4rem;height:4rem;object-fit:contain}
+@media(max-width:51rem){
+    #app .counter #main .counter-detail h1 {font-size:clamp(1.9rem,8.7vw,3rem);margin:.2rem 0 .5rem;text-align:start}
+    .counter-detail .counter-scene {height:clamp(150px,min(27dvh,63vw),305px)}
+    .counter-detail .counter-scene:has(.counter-rotate[aria-pressed="true"]) {height:auto;min-height:300px}
+    .counter-product .counter-blurb {font-size:.95rem}
+    .counter-detail .counter-actions {margin-block:.65rem}
+    .counter-detail .counter-rotate {background:var(--paper);border-radius:.5rem;padding-inline:.45rem}
+}
+/* Route focus goes to the visible title, never the whole page. */
+.counter #main h1:focus {outline:0}
+.counter #main h1:focus-visible {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.11em}

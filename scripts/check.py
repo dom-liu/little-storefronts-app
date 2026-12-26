@@ -90,7 +90,7 @@ def verify():
         }
         if actual != listed:
             raise ValueError(f"Unlisted or missing files: {theme}: {actual ^ listed}")
-        for name in ("index.html", "app.js", "style.css", "compact.css", "shop-config.js",
+        for name in ("index.html", "app.js", "counter.js", "assets/fonts/geist-sans-e1f671c.woff2", "assets/fonts/fraunces-latin.woff2", "licenses/geist-OFL.txt", "style.css", "compact.css", "shop-config.js",
                      "assets/model-data.js", "README.html", "PROVENANCE.html", *NOTICES):
             if name not in listed or not (folder / name).stat().st_size:
                 raise ValueError(f"Missing or empty required file: {theme}/{name}")
@@ -122,11 +122,11 @@ def verify():
                 if references.stylesheets != ["./style.css", "./compact.css"]:
                     raise ValueError(f"Missing compact navigation styles: {theme}")
                 scripts = references.scripts
-                order = ["./shop-config.js", "./assets/model-data.js", "./app.js"]
+                order = ["./shop-config.js", "./assets/model-data.js", "./counter.js", "./app.js"]
                 if [script.get("src") for script in scripts] != order or any(
                     "defer" not in script or "async" in script for script in scripts
                 ):
-                    raise ValueError(f"Keep deferred config, model and app scripts in order: {theme}")
+                    raise ValueError(f"Keep deferred config, model, counter and app scripts in order: {theme}")
             for path in references.paths:
                 resolved = (html.parent / path).resolve()
                 if not resolved.is_relative_to(folder.resolve()) or not resolved.is_file():
