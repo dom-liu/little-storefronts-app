@@ -138,12 +138,18 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
         }
         function home() {
             return el("div", { className: "counter-home" },
-                el("section", { className: "counter-scene", "aria-label": "Shop illustration" },
+                el("section", { className: "counter-scene counter-window", "aria-label": "Shop illustration" },
+                    !rotate && el("img", { className: "counter-setting", src: "assets/photos/setting.webp",
+                        width: 1080, height: 1080, alt: "", "aria-hidden": true }),
                     rotate ? el(Building, { ambient }) :
                         button(el("img", { src: "assets/photos/building.png", width: 800, height: 1000, alt: theme.brand.name + " storefront" }),
                             () => setPosition((position + 1) % items.length),
                             { className: "counter-building", "aria-label": "Show next menu item", title: "Show next menu item" }),
-                    button(rotate ? "Back to specials" : "Rotate shop", () => setRotate(!rotate), { className: "counter-rotate", "aria-pressed": rotate })),
+                    button(el("span", null,
+                        el("svg", { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+                            strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true },
+                            el("path", { d: rotate ? "M4 12h16 M11 5l-7 7 7 7" : "M9 9 5 5l4-3 M5 5h7c5 0 10 3 10 7s-5 7-10 7S2 16 2 12" })),
+                        rotate ? "Back to specials" : "Rotate shop"), () => setRotate(!rotate), { className: "counter-rotate", "aria-pressed": rotate })),
                 el("div", { className: "counter-product" },
                     el("h1", null, title),
                     el("div", { className: "counter-picker", role: "group", "aria-label": "Choose a treat" },
@@ -189,7 +195,9 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
                     el("div", { className: "counter-total" }, el("h2", null, summary), button("Clear bag", clear)),
                     el("div", { className: "counter-actions" }, link("/menu", "Add more", "counter-link"),
                         button("Preview demo receipt", () => checkout(new Date()), { className: "counter-add" }))) :
-                    el("div", null, el("h2", null, summary), link("/menu", "Browse the menu", "counter-link")));
+                    el("div", { className: "counter-empty" },
+                        el("img", { src: "assets/photos/" + (autumn ? "pumpkin" : "cove") + "-box.png", width: 196, height: 196, alt: "" }),
+                        el("h2", null, summary), link("/menu", "Browse the menu", "counter-add")));
         }
         return el("div", { className: "counter", "data-storefront": autumn ? "pumpkin" : "coastal" },
             el("header", { className: "counter-head" },

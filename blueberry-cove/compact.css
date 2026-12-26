@@ -81,7 +81,7 @@
 .counter-scene figure [role="img"]{min-height:0;height:100%}
 .counter .counter-rotate{position:absolute;left:0;top:0;font-size:.9rem;color:var(--text);text-decoration:underline;text-underline-offset:.2em}
 .counter-product {min-width:0;max-width:610px}
-#app .counter #main h1 {max-width:none;font:570 clamp(3.8rem,7.05vw,7.2rem)/.98 var(--display);letter-spacing:-.055em;text-wrap:balance;color:var(--ink)}
+#app .counter #main h1 {max-width:none;font:570 clamp(3.8rem,7.05vw,7.2rem)/.98 var(--display);letter-spacing:-.04em;text-wrap:balance;color:var(--ink)}
 .counter h2,.counter-actions strong {font:610 clamp(1.35rem,2.15vw,2rem)/1.14 var(--display);letter-spacing:-.035em;color:var(--ink)}
 .counter-picker {margin-top:1.15rem;border-bottom:1px solid var(--line);font-weight:610;gap:0 1.6rem}
 .counter-picker [aria-pressed="true"],.counter-picker [aria-current="page"]{border-bottom:2px solid currentColor}
@@ -174,3 +174,60 @@
 /* Route focus goes to the visible title, never the whole page. */
 .counter #main h1:focus {outline:0}
 .counter #main h1:focus-visible {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.11em}
+
+/* Keep the painted shop window separate from the interactive model. */
+.counter-window {
+    isolation:isolate;
+    align-self:center;
+}
+.counter-setting {
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50% 50% 1rem 1rem / 35% 35% 1rem 1rem;
+    pointer-events:none;
+}
+.counter-window .counter-building {
+    position:absolute;
+    inset:0;
+    box-sizing:border-box;
+    padding:clamp(1.5rem,7dvh,5.5rem) 2% 3%;
+}
+.counter-window .counter-building img {
+    object-position:50% 100%;
+    filter:drop-shadow(0 9px 6px #42291426);
+}
+.counter-window .counter-rotate span {
+    display:inline-flex;
+    align-items:center;
+    gap:.45em;
+    font-weight:600;
+}
+.counter-window .counter-rotate[aria-pressed="false"] {
+    background:var(--paper);
+    padding:0 .75rem;
+    border-radius:.65rem;
+    color:var(--ink);
+    text-decoration:none;
+}
+.counter-window .counter-rotate:hover span {
+    text-decoration:underline;
+    text-underline-offset:.22em;
+}
+.counter-empty {
+    display:grid;
+    justify-items:center;
+    text-align:center;
+    max-width:24rem;
+    margin:clamp(1rem,5dvh,4rem) auto;
+    gap:1.15rem;
+}
+.counter-empty img {max-width:54%;height:auto;aspect-ratio:1;object-fit:contain}
+@media(max-width:48rem) {
+    .counter-setting {border-radius:50% 50% .8rem .8rem / 27% 27% .8rem .8rem}
+    .counter-window .counter-building {padding:3.5% 0 2%}
+    .counter-window .counter-rotate[aria-pressed="false"] {top:0;bottom:auto;left:0;padding-inline:.5rem}
+}

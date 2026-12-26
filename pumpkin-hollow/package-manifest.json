@@ -13,8 +13,8 @@
     },
     {
       "file": "CREDITS.md",
-      "bytes": 1174,
-      "sha256": "8c5dc33d600a4611d14de99e1c865fdde9fb90531db4eda0e0dd8ac98396a5d1"
+      "bytes": 1505,
+      "sha256": "05551bdb19c68ee4bf2512bd03eb1c6f318c4b063d5cf777a5b1d25d9def8ee4"
     },
     {
       "file": "LICENSE",
@@ -92,6 +92,11 @@
       "sha256": "2980a4ce865c811a4f1d140f9d2bbc2bb355b4a21457fedb0797ae7a84174026"
     },
     {
+      "file": "assets/photos/setting.webp",
+      "bytes": 115670,
+      "sha256": "e3122ae79a6cee6efa0aaf31af0cb102e782d2e43b72e64e7d4614a8167242e6"
+    },
+    {
       "file": "assets/photos/spice-latte-small.png",
       "bytes": 113219,
       "sha256": "ac0ed487454759873de9436979b4eb29e53c4ffcf89046ef072d961fe11df0bb"
@@ -103,13 +108,13 @@
     },
     {
       "file": "compact.css",
-      "bytes": 10983,
-      "sha256": "01353ce1851a3752966b6b5c6bf8b0c062005f6312b59f7ee905db8f891c3aec"
+      "bytes": 12529,
+      "sha256": "de16462d11010579aca1395e778824b3a58496ea21562bc77372d7abe0e450e5"
     },
     {
       "file": "counter.js",
-      "bytes": 14897,
-      "sha256": "c8009e0d11592422808d161b6cff29e4480de467a667019140ad5842de1e0001"
+      "bytes": 15715,
+      "sha256": "bdc2b39b7a5680425ccebfd7268eb74337da53896129152de9b1696b80faacb7"
     },
     {
       "file": "favicon.svg",

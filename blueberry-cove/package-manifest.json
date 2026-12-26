@@ -13,8 +13,8 @@
     },
     {
       "file": "CREDITS.md",
-      "bytes": 1174,
-      "sha256": "8c5dc33d600a4611d14de99e1c865fdde9fb90531db4eda0e0dd8ac98396a5d1"
+      "bytes": 1505,
+      "sha256": "05551bdb19c68ee4bf2512bd03eb1c6f318c4b063d5cf777a5b1d25d9def8ee4"
     },
     {
       "file": "LICENSE",
@@ -112,14 +112,19 @@
       "sha256": "701bce0206aa8aa21b17cbd52544a379b89a5cba891b19c276aad6d7f39bb2db"
     },
     {
+      "file": "assets/photos/setting.webp",
+      "bytes": 105306,
+      "sha256": "9978e665c3d2391f50f2f68aafc13ca5caea70247e4265fbd6ae091d18b71a02"
+    },
+    {
       "file": "compact.css",
-      "bytes": 11042,
-      "sha256": "01e853583007ec9e2e95a9397753415b3f0b524f72d39e3136e74b8d9823af2d"
+      "bytes": 12588,
+      "sha256": "988f6204f33aae2abb4017535411de314fa18b87eb0527bdafcd88fac0577474"
     },
     {
       "file": "counter.js",
-      "bytes": 14897,
-      "sha256": "c8009e0d11592422808d161b6cff29e4480de467a667019140ad5842de1e0001"
+      "bytes": 15715,
+      "sha256": "bdc2b39b7a5680425ccebfd7268eb74337da53896129152de9b1696b80faacb7"
     },
     {
       "file": "favicon.svg",

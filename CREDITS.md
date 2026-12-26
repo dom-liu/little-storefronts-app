@@ -19,3 +19,7 @@ fonts retain their respective licenses. The font OFL notices are included.
 
 The development project, raw downloads, Blender files, private production paths and
 other themes are not part of this distribution. See ASSET_LICENSE.md for artwork scope.
+
+## Painted settings
+
+The coastal path and orchard backgrounds (each theme’s `assets/photos/setting.webp`) were made with OpenAI ImageGen for these storefronts. The buildings, item photography and interactive models remain separate assets and keep their existing credits. No external image service is needed to view either shop.
