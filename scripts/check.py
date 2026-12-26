@@ -94,16 +94,22 @@ def verify():
                      "assets/model-data.js", "README.html", "PROVENANCE.html", *NOTICES):
             if name not in listed or not (folder / name).stat().st_size:
                 raise ValueError(f"Missing or empty required file: {theme}/{name}")
-        verify_timer((folder / "app.js").read_text(encoding="utf-8"))
-        payload = (folder / "assets/model-data.js").read_text(encoding="utf-8").split(
-            "window.LITTLE_STOREFRONTS_MODELS = ", 1
-        )[1].strip().removesuffix(";")
-        models = json.loads(payload)
+        app = (folder / "app.js").read_text(encoding="utf-8")
+        verify_timer(app)
+        loader = (folder / "assets/model-data.js").read_text(encoding="utf-8")
+        if "window.loadStorefrontModel(s.model)" not in app or ";base64," in loader:
+            raise ValueError(f"Keep model data out of the initial menu in {theme}.")
         model_ids = {"building"} | MENU_IDS[theme] | GOODS[theme]
-        expected = {f"./assets/models/{item}.glb" for item in model_ids}
-        if set(models) != expected:
-            raise ValueError(f"Unexpected or missing models in {theme}: {set(models) ^ expected}")
-        for name, value in models.items():
+        scripts = {p.stem for p in (folder / "assets/models").glob("*.js")}
+        if scripts != model_ids:
+            raise ValueError(f"Unexpected or missing models in {theme}: {scripts ^ model_ids}")
+        for item in sorted(model_ids):
+            name = f"./assets/models/{item}.glb"
+            source = (folder / "assets/models" / f"{item}.js").read_text(encoding="utf-8")
+            prefix = f'window.LITTLE_STOREFRONTS_MODELS["{name}"] = '
+            if not source.startswith(prefix):
+                raise ValueError(f"Wrong model registration for {name}")
+            value = json.loads(source[len(prefix):].strip().removesuffix(";"))
             if not value.startswith("data:") or ";base64," not in value:
                 raise ValueError(f"Model must be embedded: {name}")
             data = base64.b64decode(value.split(",", 1)[1], validate=True)

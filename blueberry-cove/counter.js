@@ -49,7 +49,7 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
     }
 
     return function StorefrontCounter({ theme, path, ambient, toggleAmbient }) {
-        const { lines, favorites, addTreat, toggleFavorite, setQty, checkout, receipt, closeReceipt } = useShop(state => state);
+        const { lines, favorites, addTreat, addGood, toggleFavorite, setQty, checkout, receipt, closeReceipt } = useShop(state => state);
         const [query] = useQuery();
         const catalog = theme.catalog;
         const items = catalog.treats;
@@ -107,9 +107,35 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
                 }
             }
         }, [path, title]);
+        // Keep one in-memory snapshot only. Starting a new bag retires it.
+        const [previous, setPrevious] = useState(null);
+        useEffect(() => {
+            if (lines.length) setPrevious(null);
+        }, [lines]);
         function clear() {
+            setPrevious(lines);
             lines.forEach(row => setQty(row.key, 0));
-            setNotice("Demo bag cleared.");
+            setNotice("Demo bag cleared. You can undo this.");
+        }
+        function restore() {
+            if (!previous || lines.length) return;
+            setPrevious(null);
+            closeReceipt();
+            for (const row of previous) {
+                if (row.kind === "good") {
+                    const good = catalog.goods.find(item => item.id === row.id);
+                    if (good) {
+                        addGood(good);
+                        setQty(row.key, row.qty);
+                    }
+                } else {
+                    const treat = items.find(item => item.id === row.id);
+                    const size = treat?.variants.find(item => item.id === row.variantId);
+                    if (size) addTreat(treat, size, row.qty);
+                }
+            }
+            setNotice("Your demo bag is back.");
+            requestAnimationFrame(() => main.current?.querySelector("h1")?.focus({ preventScroll: true }));
         }
         function add(product) {
             addTreat(product, defaultSize(product));
@@ -159,6 +185,7 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
                         link("/menu", "Full menu ↗")),
                     el("div", { "aria-live": "polite" }, renderItem(item, false)),
                     el("div", { className: "counter-total" }, link("/bag", summary),
+                        !count && previous && !receipt ? button("Undo clear", restore, { className: "counter-link" }) :
                         button("Clear bag", clear, { disabled: !count }))));
         }
         function fullMenu() {
@@ -181,23 +208,33 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
                 el("p", null, "Demo only. No payment is taken and nothing is sent to a shop."),
                 receipt ? el("div", null,
                     el("h2", null, "Preview #" + receipt.number),
-                    receipt.lines.map((row, i) => el("p", { key: i }, row.label, " · ", row.amount)),
+                    receipt.lines.map((row, i) => el("p", { key: i }, row.label, row.detail && " · " + row.detail, " · ", row.amount)),
                     el("h2", null, "Total " + money(receipt.total)),
-                    button("Return to the shop", () => { closeReceipt(); window.location.hash = "/"; }, { className: "counter-add" })) :
+                    el("div", { className: "counter-actions" },
+                        previous && button("Edit bag", restore, { className: "counter-link" }),
+                        button("Return to the shop", () => {
+                            setPrevious(null);
+                            closeReceipt();
+                            window.location.hash = "/";
+                        }, { className: "counter-add" }))) :
                 count ? el("div", null,
                     bag.map(row => el("article", { className: "counter-line", key: row.key },
                         el("div", null, el("h2", null, row.name), el("p", null, [row.detail, money(row.each) + " each"].filter(Boolean).join(" · "))),
                         el("div", { className: "counter-step" },
-                            button("−", () => setQty(row.key, row.qty - 1), { "aria-label": "Remove one " + row.name }),
+                            button("−", () => {
+                                if (count === 1) setPrevious(lines);
+                                setQty(row.key, row.qty - 1);
+                            }, { "aria-label": "Remove one " + row.name }),
                             el("span", null, row.qty),
                             button("+", () => setQty(row.key, row.qty + 1), { "aria-label": "Add one " + row.name })),
                         el("strong", null, money(row.amount)))),
                     el("div", { className: "counter-total" }, el("h2", null, summary), button("Clear bag", clear)),
                     el("div", { className: "counter-actions" }, link("/menu", "Add more", "counter-link"),
-                        button("Preview demo receipt", () => checkout(new Date()), { className: "counter-add" }))) :
+                        button("Preview demo receipt", () => { setPrevious(lines); checkout(new Date()); }, { className: "counter-add" }))) :
                     el("div", { className: "counter-empty" },
                         el("img", { src: "assets/photos/" + (autumn ? "pumpkin" : "cove") + "-box.png", width: 196, height: 196, alt: "" }),
-                        el("h2", null, summary), link("/menu", "Browse the menu", "counter-add")));
+                        el("h2", null, summary), previous && button("Restore bag", restore, { className: "counter-link" }),
+                    link("/menu", "Browse the menu", "counter-add")));
         }
         return el("div", { className: "counter", "data-storefront": autumn ? "pumpkin" : "coastal" },
             el("header", { className: "counter-head" },

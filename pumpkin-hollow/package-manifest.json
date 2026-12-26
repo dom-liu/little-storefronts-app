@@ -23,18 +23,18 @@
     },
     {
       "file": "PROVENANCE.html",
-      "bytes": 2245,
-      "sha256": "d6930b7433e077813bcbfad7e93521e7c98031adebd1248626c234393230fb99"
+      "bytes": 2278,
+      "sha256": "e909cc6d92596bfcc4fac31fca7e79a9c192b70504ddb87d87a5a10c8b50ba38"
     },
     {
       "file": "README.html",
-      "bytes": 3496,
-      "sha256": "ea0026f4228df8f7f23c578692b91870998ff7818e21214d341a218c644ae6ac"
+      "bytes": 3530,
+      "sha256": "6a21cd160394602a5aaab18bdbbdebd70a12dbfe415ba78d9b90ebebab1df795"
     },
     {
       "file": "app.js",
-      "bytes": 1689215,
-      "sha256": "14735dcdfc36f1899e103aeb84f2c0bde3048838ae815ceb882b2d723dfcc22f"
+      "bytes": 1689254,
+      "sha256": "518e774113e494099ae3144ce358cf3967f6d76248d7c364738f7b9c0fe6e685"
     },
     {
       "file": "assets/fonts/fraunces-latin.woff2",
@@ -48,8 +48,43 @@
     },
     {
       "file": "assets/model-data.js",
-      "bytes": 4895857,
-      "sha256": "ca937fe9210ed0c1d16a7f1965cfdaab989fb7215af9965d4880592dfa2aaf1d"
+      "bytes": 1131,
+      "sha256": "afbb76d6cf65dd59f9d6439b7c27b37b51b16e5b659c419f49ea469145f9053c"
+    },
+    {
+      "file": "assets/models/apple-cider.js",
+      "bytes": 684136,
+      "sha256": "8f75a0027382a25039b74a38e28d54c6bd5a078dd3b64175feb935845cb2f676"
+    },
+    {
+      "file": "assets/models/autumn-mug.js",
+      "bytes": 154551,
+      "sha256": "740e7fde3f4a3581de4bc88ed28848454ecd8ce91499a4451c34dfd3b762c4ea"
+    },
+    {
+      "file": "assets/models/building.js",
+      "bytes": 3173101,
+      "sha256": "650abede38aeb1f8cb9801eb0dd98ebb3e5698a3b45532ce31c74f8404bb8b18"
+    },
+    {
+      "file": "assets/models/maple-jar.js",
+      "bytes": 45438,
+      "sha256": "39da5011bcd4a841348debcd6f15d5484b99e2329b98478e7bbd2d79b828c67d"
+    },
+    {
+      "file": "assets/models/pumpkin-box.js",
+      "bytes": 43024,
+      "sha256": "a0a7cd2c1d84c47e84d9c62816908eccd5e181418e3568d56333abd92aed047f"
+    },
+    {
+      "file": "assets/models/pumpkin-pie.js",
+      "bytes": 64760,
+      "sha256": "24c2ab8f5a217d0dcbcb0f85620a2ec908e3eb4bf756680e8c887673ba7de938"
+    },
+    {
+      "file": "assets/models/spice-latte.js",
+      "bytes": 730976,
+      "sha256": "f348bb2671cfbff65559d37e89804c2a7aaf6b995a287195ba26ca19e93eb80a"
     },
     {
       "file": "assets/photos/apple-cider-small.png",
@@ -113,8 +148,8 @@
     },
     {
       "file": "counter.js",
-      "bytes": 15715,
-      "sha256": "bdc2b39b7a5680425ccebfd7268eb74337da53896129152de9b1696b80faacb7"
+      "bytes": 17602,
+      "sha256": "dad0e076323cedcfbf8c2e8e64949bb8b7ac8dbf9a2401b5fcde43c8142305d6"
     },
     {
       "file": "favicon.svg",

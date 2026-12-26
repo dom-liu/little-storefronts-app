@@ -23,18 +23,18 @@
     },
     {
       "file": "PROVENANCE.html",
-      "bytes": 2245,
-      "sha256": "36dcb7a518041d4f0b1be98f3a36ebc0848b70b0caa02225828d21e498d143a8"
+      "bytes": 2278,
+      "sha256": "c01e86308ffbae8f10b847808c92702186a2b441165354031c133822ae93ee1c"
     },
     {
       "file": "README.html",
-      "bytes": 3496,
-      "sha256": "8e9ce761f7f993eeaf892e90d534f2b14935821bf3d5089cc02afa3917e02a3c"
+      "bytes": 3530,
+      "sha256": "fc4468ec8c6017db32264c5d64174b8577192c3e3d913c2494143a092f94f716"
     },
     {
       "file": "app.js",
-      "bytes": 1689359,
-      "sha256": "8376518cd4ba82f298091f65de5c3e3d2d3014e06d9c9a32c5ed0fb12ec663e9"
+      "bytes": 1689398,
+      "sha256": "5dea2b6ba2307545fceb2c422ec2755cfdc109c1dc7ac38442c927d3ec17964a"
     },
     {
       "file": "assets/fonts/fraunces-latin.woff2",
@@ -48,8 +48,43 @@
     },
     {
       "file": "assets/model-data.js",
-      "bytes": 6433266,
-      "sha256": "f7f22afeef7ff18e7ab5e3503d11b8be26360b211915f1b798839df546f3b02c"
+      "bytes": 1131,
+      "sha256": "afbb76d6cf65dd59f9d6439b7c27b37b51b16e5b659c419f49ea469145f9053c"
+    },
+    {
+      "file": "assets/models/blueberry-jar.js",
+      "bytes": 840070,
+      "sha256": "ddd1e9339932fe2aa84b8e5acbb74e9403c4c606e4a6106f138a777388d3808b"
+    },
+    {
+      "file": "assets/models/blueberry-latte.js",
+      "bytes": 711484,
+      "sha256": "1c7be2cb583347b5b94b67ec8a10b798efaf94257a9c702cc9eb6412e6bccc13"
+    },
+    {
+      "file": "assets/models/blueberry-pie.js",
+      "bytes": 774710,
+      "sha256": "a9f3f1f0acacfacd28d94b44a1980289e37d8f20f22a705f0a591518329fb6e1"
+    },
+    {
+      "file": "assets/models/building.js",
+      "bytes": 3089693,
+      "sha256": "deb4c07fda2b817a566bf611c8312a3be1b5e5abd6827bbc5baca86b0f3ef75b"
+    },
+    {
+      "file": "assets/models/coastal-mug.js",
+      "bytes": 225104,
+      "sha256": "08e19c3108e7a2ce18c9b3eddf1917847122c964d697067a2fbec99a21757817"
+    },
+    {
+      "file": "assets/models/cove-box.js",
+      "bytes": 43021,
+      "sha256": "8b2fb7de63cf2ccecc9faa27852fa685f044ca9490c292659d2a5cc725761e53"
+    },
+    {
+      "file": "assets/models/lemonade.js",
+      "bytes": 749313,
+      "sha256": "3fe0499a8ec5119cb8a7f06279d626f6d87495f373fa3089880982e834a62910"
     },
     {
       "file": "assets/photos/blueberry-jar-small.png",
@@ -123,8 +158,8 @@
     },
     {
       "file": "counter.js",
-      "bytes": 15715,
-      "sha256": "bdc2b39b7a5680425ccebfd7268eb74337da53896129152de9b1696b80faacb7"
+      "bytes": 17602,
+      "sha256": "dad0e076323cedcfbf8c2e8e64949bb8b7ac8dbf9a2401b5fcde43c8142305d6"
     },
     {
       "file": "favicon.svg",

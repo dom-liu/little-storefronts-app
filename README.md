@@ -58,9 +58,10 @@ Edit **`shop-config.js`** inside either theme, save and refresh the page:
 Keep the existing menu IDs and valid JavaScript syntax. Replace photos in
 `assets/photos/` using the same filenames, or change their configured paths.
 Website names and photos do not alter lettering or textures baked into 3D models.
-The seven 3D models are embedded in `assets/model-data.js`; standalone GLB copies
-are omitted to keep downloads smaller. Model changes need a new export from the
-development project.
+The menu starts without loading any 3D files. Opening a model loads its own local
+script from `assets/models/` once per page. Keep all seven files and the loader
+`assets/model-data.js` together. If a file is missing, you can still use the
+illustration and menu. To replace a model, export it from the development project.
 
 ## What's included
 
@@ -85,7 +86,7 @@ verified. The application uses English copy; this repository also has a Chinese 
 Shops, products and USD prices are fictional. Favorites, bags and preview receipts
 stay on the device. They do not place orders or charge money. An optional external
 ordering link does not connect the demonstration bag to an ordering service.
-Never put passwords or keys in this public configuration. Reloading the page clears the demo bag and receipt. Favorites use local browser storage when available.
+Never put passwords or keys in this public configuration. Use **Undo clear** or **Restore bag** after clearing a bag, or **Edit bag** on a receipt to adjust the original sizes and quantities. Reloading the page clears the demo bag and receipt. Favorites use local browser storage when available.
 
 ## Hosting and packaging
 
