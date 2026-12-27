@@ -275,6 +275,11 @@
 .counter .keepsake-save {background:var(--accent);color:white;flex:auto}
 .counter .keepsake-save:focus-visible {outline-color:var(--ink)}
 .counter .keepsake-text {border:1px solid var(--line)}
+.keepsake-manual {margin:.15rem 0;min-width:0}
+.keepsake-manual summary {width:fit-content;min-height:3rem;padding-block:.8rem;cursor:pointer;font-weight:550}
+.keepsake-manual summary:focus-visible {outline:2px solid var(--ink);outline-offset:2px}
+.keepsake-manual img {display:block;width:100%;max-width:28rem;height:auto;margin:.6rem 0;user-select:auto;-webkit-touch-callout:default}
+.keepsake-manual textarea {display:block;box-sizing:border-box;width:100%;min-width:0;resize:vertical;padding:.7rem;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border-radius:.55rem;border:1px solid var(--line);user-select:text}
 .keepsake-nav {justify-content:space-between;border-top:1px solid var(--line);margin-top:.75rem;padding-top:.6rem}
 @media(max-width:48rem) {
     .counter .keepsake {grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "ticket" "options";max-width:490px;gap:1.4rem;padding-top:1.2rem}

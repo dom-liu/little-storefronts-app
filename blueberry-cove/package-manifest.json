@@ -153,13 +153,13 @@
     },
     {
       "file": "compact.css",
-      "bytes": 16218,
-      "sha256": "f02bfee043fb0cf305b3da080b4251fdf80957f488e42f290949151f475f47ae"
+      "bytes": 16856,
+      "sha256": "d18e9a1b3b20cc3cf3797f668add9f1b6222704132d1e07cb21633080cf7739e"
     },
     {
       "file": "counter.js",
-      "bytes": 26590,
-      "sha256": "73bf09b063a0a6984b5f9581da232972f84b1a366ae5963559e563e8a169fc35"
+      "bytes": 27983,
+      "sha256": "3d06336f15228a7c45903410785de0fa8fdccb2263615043ab69117264758216"
     },
     {
       "file": "favicon.svg",

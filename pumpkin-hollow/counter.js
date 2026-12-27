@@ -140,6 +140,12 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
 
     function Receipt({ shop, autumn, receipt, edit, leave }) {
         const seal = useRef(null);
+        const [ready, setReady] = useState(null);
+        useEffect(() => {
+            if (!ready) return;
+            // Keep the manual copy usable until replaced or the user leaves.
+            return () => { window.setTimeout(() => URL.revokeObjectURL(ready.url), 30000); };
+        }, [ready]);
         const [message, setMessage] = useState("");
         const [saving, setSaving] = useState(false);
         const active = useRef(false);
@@ -158,12 +164,19 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
                     : new Blob([receiptText(shop, receipt)], { type: "text/plain;charset=utf-8" });
                 if (!active.current) return;
                 const url = URL.createObjectURL(file);
-                window.setTimeout(() => URL.revokeObjectURL(url), 30000);
-                const a = document.createElement("a");
+                const image = type === "png";
+                setReady({ url, image });
+                // In the two-shop viewer, ask the enclosing page to own the
+                // download. Standalone, file and cross-origin views can be local.
+                const frame = window.frameElement;
+                const host = frame?.hasAttribute("data-receipt-downloads") ? frame.ownerDocument : document;
+                const a = host.createElement("a");
                 a.download = (autumn ? "pumpkin-hollow" : "blueberry-cove") + "-demo-" + receipt.number + "." + type;
                 a.href = url;
-                a.click();
-                setMessage((type === "png" ? "PNG" : "Text") + " download started.");
+                a.hidden = true;
+                host.body.appendChild(a);
+                try { a.click(); } finally { a.remove(); }
+                setMessage(image ? "PNG ready." : "Text ready.");
             } catch {
                 setMessage(type === "png" ? "Couldn’t save the image. Try Save text." :
                     "Download unavailable. Select the receipt above to copy it.");
@@ -188,6 +201,13 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
                     button("Save receipt PNG", () => download("png"), { disabled: saving, className: "keepsake-save" }),
                     button("Save text", () => download("txt"), { disabled: saving, className: "keepsake-text" })),
                 el("span", { role: "status" }, message),
+                ready && el("details", { key: ready.url, className: "keepsake-manual" },
+                    el("summary", null, ready.image ? "Save the image manually" : "Copy the receipt manually"),
+                    ready.image ? el(React.Fragment, null,
+                        el("p", null, "Press and hold or right-click the image to save it."),
+                        el("img", { src: ready.url, alt: shop + " souvenir for " + money(receipt.total) })) :
+                        el("textarea", { readOnly: true, rows: 7, "aria-label": "Receipt text",
+                            value: receiptText(shop, receipt), onFocus: event => event.currentTarget.select() })),
                 el("div", { className: "keepsake-nav" },
                     edit && button("Edit bag", edit, { className: "counter-link" }),
                     button("Return to the shop", leave, { className: "counter-link" }))));
