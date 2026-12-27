@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from storefront_timer import ROOT, THEMES, verify_timer
+from storefront_timer import ROOT, THEMES, verify_runtime
 
 MENU_IDS = {
     "pumpkin-hollow": {"spice-latte", "pumpkin-pie", "apple-cider", "maple-jar"},
@@ -95,7 +95,7 @@ def verify():
             if name not in listed or not (folder / name).stat().st_size:
                 raise ValueError(f"Missing or empty required file: {theme}/{name}")
         app = (folder / "app.js").read_text(encoding="utf-8")
-        verify_timer(app)
+        verify_runtime(app)
         loader = (folder / "assets/model-data.js").read_text(encoding="utf-8")
         if "window.loadStorefrontModel(s.model)" not in app or ";base64," in loader:
             raise ValueError(f"Keep model data out of the initial menu in {theme}.")

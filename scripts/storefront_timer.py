@@ -1,4 +1,4 @@
-"""Migrate the two exported React Three Fiber runtimes to their bundled Three r186 Timer.
+"""Align the two exported React Three Fiber runtimes with Three r186.
 
 The editable React project isn't in this distribution. Match complete call sites and
 fail on an unfamiliar export. Leave the Three library (including its warnings) intact.
@@ -39,11 +39,24 @@ EDITS = (
 )
 
 
-def verify_timer(source):
+# r186 floors the backing dimensions but rounds the viewport. For example,
+# a 347.9 CSS pixel wide panel at 1.5 DPR gets a 521 pixel drawing buffer
+# and a 522 pixel viewport. Set the full scene viewport after each Fiber
+# resize using the actual buffer, without rounding CSS or changing the camera.
+RESIZE = "s.setSize(t.width,t.height,n)"
+RESIZE_SYNC = (
+    RESIZE + ";if(n&&s.isWebGLRenderer){let d=s.getPixelRatio(),b=s.getContext();"
+    "s.setViewport(0,0,b.drawingBufferWidth/d,b.drawingBufferHeight/d)}"
+)
+
+
+def verify_runtime(source):
     if any(source.count(marker) != 1 for marker in EXPORTS):
         raise ValueError("Unexpected Three export. Review the timer integration.")
     if "new Nh" in source or any(old in source or source.count(new) != 1 for old, new in EDITS):
         raise ValueError("The exported frame loop must use and dispose THREE.Timer.")
+    if source.count(RESIZE) != 1 or source.count(RESIZE_SYNC) != 1:
+        raise ValueError("Match the WebGL viewport to the actual drawing buffer on resize.")
 
 
 def migrate(folder):
@@ -58,7 +71,11 @@ def migrate(folder):
     if all(source.count(old) == 1 for old, _ in EDITS):
         for old, new in EDITS:
             source = source.replace(old, new, 1)
-    verify_timer(source)
+    if source.count(RESIZE) == 1 and RESIZE_SYNC not in source:
+        if RESIZE + "}e!==o" not in source:
+            raise ValueError("Unexpected Fiber resize hook. Review the new export.")
+        source = source.replace(RESIZE, RESIZE_SYNC, 1)
+    verify_runtime(source)
     updated = source.encode("utf-8")
     if updated != data:
         entry.update(bytes=len(updated), sha256=hashlib.sha256(updated).hexdigest())
@@ -70,4 +87,4 @@ if __name__ == "__main__":
     changes = [change for theme in THEMES for change in migrate(ROOT / theme)]
     for file, contents in changes:
         file.write_bytes(contents)
-    print(f"Timer migration complete. Updated {len(changes)} files.")
+    print(f"3D runtime migration complete. Updated {len(changes)} files.")

@@ -106,8 +106,10 @@ are kept. These commands do not deploy a website or publish a Release.
 
 The exported 3D scenes use the bundled `THREE.Timer`. When restoring an older
 r186 export with its matching manifest, run `python3 scripts/storefront_timer.py`
-before packaging. It checks the exact frame loop in each theme and leaves an
-already migrated build unchanged. A different export needs a fresh review.
+before packaging. It checks both frame loops and aligns each full scene viewport
+with the actual WebGL drawing buffer after resizing. This prevents a one-pixel
+overrun at fractional CSS sizes and display scales. Running the migration twice
+leaves the second run unchanged. Review the integration for a different export.
 
 ## License and credits
 
