@@ -86,7 +86,7 @@ verified. The application uses English copy; this repository also has a Chinese 
 Shops, products and USD prices are fictional. Favorites, bags and preview receipts
 stay on the device. They do not place orders or charge money. An optional external
 ordering link does not connect the demonstration bag to an ordering service.
-Never put passwords or keys in this public configuration. Use **Undo clear** or **Restore bag** after clearing a bag, or **Edit bag** on a receipt to adjust the original sizes and quantities. Reloading the page clears the demo bag and receipt. Favorites use local browser storage when available.
+Never put passwords or keys in this public configuration. Use **Undo clear** or **Restore bag** after clearing a bag, or **Edit bag** on a receipt to adjust the original sizes and quantities. Use **Save receipt PNG** or **Save text** to keep an itemized souvenir with your shop name. It works offline. Reloading the page clears the demo bag and receipt. Favorites use local browser storage when available.
 
 ## Hosting and packaging
 

@@ -28,8 +28,8 @@
     },
     {
       "file": "README.html",
-      "bytes": 3530,
-      "sha256": "fc4468ec8c6017db32264c5d64174b8577192c3e3d913c2494143a092f94f716"
+      "bytes": 3603,
+      "sha256": "1cefb534f8bfe517a8ab6c77319af87a3abfde98fd3184fd6f7f181a09a7af27"
     },
     {
       "file": "app.js",
@@ -153,13 +153,13 @@
     },
     {
       "file": "compact.css",
-      "bytes": 12696,
-      "sha256": "d027df3240bb8d22fa6bcf6dd20e7b71a02a4a9c3b5b71e32999fc06d4b089b1"
+      "bytes": 16218,
+      "sha256": "f02bfee043fb0cf305b3da080b4251fdf80957f488e42f290949151f475f47ae"
     },
     {
       "file": "counter.js",
-      "bytes": 17602,
-      "sha256": "dad0e076323cedcfbf8c2e8e64949bb8b7ac8dbf9a2401b5fcde43c8142305d6"
+      "bytes": 26590,
+      "sha256": "73bf09b063a0a6984b5f9581da232972f84b1a366ae5963559e563e8a169fc35"
     },
     {
       "file": "favicon.svg",

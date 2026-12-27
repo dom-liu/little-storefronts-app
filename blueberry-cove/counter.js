@@ -6,6 +6,194 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
     const link = (href, label, className = "") => el("a", { href: "#" + href, className }, label);
     const button = (label, onClick, props = {}) => el("button", { type: "button", onClick, ...props }, label);
 
+    // Draw the two shop marks from paths. No image requests or file-origin
+    // canvas permissions are needed, even in an extracted, disconnected ZIP.
+    function drawMark(c, x, y, autumn) {
+        c.save();
+        c.translate(x, y);
+        function oval(cx, cy, rx, ry, rotation, color) {
+            c.fillStyle = color;
+            c.beginPath();
+            c.ellipse(cx, cy, rx, ry, rotation, 0, 2 * Math.PI);
+            c.fill();
+        }
+        if (autumn) {
+            c.strokeStyle = "#704322";
+            c.lineWidth = 14;
+            c.lineCap = "round";
+            c.beginPath(); c.moveTo(0, -14); c.quadraticCurveTo(3, -41, 19, -55); c.stroke();
+            oval(-22, -45, 25, 11, 0.34, "#657439");
+            oval(-31, 12, 30, 39, -0.24, "#b44922");
+            oval(31, 12, 30, 39, 0.24, "#b44922");
+            oval(-17, 11, 24, 44, -0.18, "#de6526");
+            oval(17, 11, 24, 44, 0.18, "#de6526");
+            oval(0, 12, 19, 46, 0, "#f59236");
+            oval(-5, -13, 5, 9, 0.18, "#ffcb74");
+        } else {
+            oval(-27, -39, 32, 13, 0.45, "#418568");
+            oval(18, -44, 26, 12, -0.72, "#79a96b");
+            for (const [bx, by, color] of [[-28, 2, "#50619c"], [27, 0, "#324b89"], [1, 29, "#263a70"]]) {
+                oval(bx, by, 32, 32, 0, color);
+                oval(bx - 13, by - 15, 8, 4, -0.61, "#b9d2f4");
+                c.beginPath();
+                for (let i = 0; i < 10; i++) {
+                    const angle = i * Math.PI / 5 - Math.PI / 2;
+                    const radius = i % 2 ? 5 : 12;
+                    c.lineTo(bx + 4 + Math.cos(angle) * radius, by + Math.sin(angle) * radius);
+                }
+                c.fillStyle = "#122242";
+                c.fill();
+            }
+        }
+        c.restore();
+    }
+
+    function receiptText(shop, receipt) {
+        return [shop, "Demo receipt · Preview #" + receipt.number, "",
+            ...receipt.lines.map(line => [line.label, line.detail, line.amount].filter(Boolean).join(" · ")),
+            "", "Total " + money(receipt.total), "Souvenir only. No order or payment.", ""].join("\n");
+    }
+
+    function receiptImage(shop, receipt, autumn) {
+        const canvas = document.createElement("canvas");
+        const c = canvas.getContext("2d");
+        if (!c) throw new Error("Drawing unavailable");
+        const sans = '"Counter Geist", system-ui, sans-serif';
+        const serif = '"Counter Fraunces", Georgia, serif';
+        const ink = autumn ? "#4d291d" : "#1f335d";
+        const accent = autumn ? "#923811" : "#38488c";
+        const backdrop = autumn ? "#f6d5ac" : "#c5e5e7";
+        const title = "600 82px " + serif;
+        const body = "600 48px " + sans;
+        const small = "500 38px " + sans;
+        const total = "600 66px " + serif;
+        const wrap = (value, font, width) => {
+            c.font = font;
+            const rows = [];
+            let line = "";
+            for (const word of String(value).trim().split(/\s+/)) {
+                const next = line ? line + " " + word : word;
+                if (c.measureText(next).width <= width) { line = next; continue; }
+                if (line) rows.push(line);
+                line = "";
+                for (const character of word) {
+                    if (line && c.measureText(line + character).width > width) {
+                        rows.push(line);
+                        line = "";
+                    }
+                    line += character;
+                }
+            }
+            return rows.concat(line);
+        };
+        const heading = wrap(shop, title, 876);
+        const rows = receipt.lines.map(line => ({
+            labels: wrap(line.label, body, 590),
+            details: line.detail ? wrap(line.detail, small, 590) : [],
+            amount: line.amount
+        }));
+        const height = 726 + 100 * heading.length + rows.reduce((n, row) =>
+            n + row.labels.length * 61 + row.details.length * 50 + 35, 0);
+        if (height > 12000) throw new Error("Use the text version for very long menus.");
+        canvas.width = 1080; canvas.height = height;
+        c.fillStyle = backdrop; c.fillRect(0, 0, canvas.width, height);
+        c.fillStyle = "#fffaf0"; c.fillRect(42, 62, 996, height - 124);
+        for (let x = 54; x < 1038; x += 24) {
+            for (const y of [62, height - 62]) {
+                c.beginPath(); c.arc(x, y, 12.05, 0, 2 * Math.PI); c.fill();
+            }
+        }
+        function type(text, x, y, font, align, width, color = ink) {
+            c.fillStyle = color; c.font = font; c.textAlign = align; c.textBaseline = "middle";
+            c.fillText(text, x, y, width);
+        }
+        function perforation(y) {
+            c.strokeStyle = accent; c.lineWidth = 3; c.setLineDash([9, 10]);
+            c.beginPath(); c.moveTo(104, y); c.lineTo(976, y); c.stroke();
+            c.setLineDash([]);
+            for (const x of [42, 1038]) {
+                c.fillStyle = backdrop; c.beginPath(); c.arc(x, y, 24, 0, 2 * Math.PI); c.fill();
+            }
+        }
+        drawMark(c, 540, 160, autumn);
+        let y = 289;
+        for (const text of heading) {
+            type(text, 540, y, title, "center", 880); y += 100;
+        }
+        type("DEMO RECEIPT   /   #" + receipt.number, 540, y - 12, small, "center", 865, accent);
+        perforation(y + 53);
+        y += 129;
+        for (const row of rows) {
+            type(row.amount, 973, y, body, "right", 250);
+            for (const label of row.labels) { type(label, 108, y, body, "left", 600); y += 61; }
+            for (const detail of row.details) { type(detail, 108, y - 3, small, "left", 600, accent); y += 50; }
+            y += 35;
+        }
+        perforation(y - 11);
+        type("Total", 108, y + 69, total, "left", 345);
+        type(money(receipt.total), 973, y + 69, total, "right", 516);
+        type("Souvenir only. No order or payment.", 540, y + 149, small, "center", 880, accent);
+        return new Promise((resolve, reject) => canvas.toBlob(
+            blob => blob ? resolve(blob) : reject(new Error("PNG unavailable")), "image/png"));
+    }
+
+
+    function Receipt({ shop, autumn, receipt, edit, leave }) {
+        const seal = useRef(null);
+        const [message, setMessage] = useState("");
+        const [saving, setSaving] = useState(false);
+        const active = useRef(false);
+        useEffect(() => {
+            active.current = true;
+            const c = seal.current.getContext("2d");
+            if (c) drawMark(c, 78, 70, autumn);
+            return () => { active.current = false; };
+        }, [autumn]);
+        async function download(type) {
+            if (saving) return;
+            setSaving(true);
+            setMessage("");
+            try {
+                const file = type === "png" ? await receiptImage(shop, receipt, autumn)
+                    : new Blob([receiptText(shop, receipt)], { type: "text/plain;charset=utf-8" });
+                if (!active.current) return;
+                const url = URL.createObjectURL(file);
+                window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+                const a = document.createElement("a");
+                a.download = (autumn ? "pumpkin-hollow" : "blueberry-cove") + "-demo-" + receipt.number + "." + type;
+                a.href = url;
+                a.click();
+                setMessage((type === "png" ? "PNG" : "Text") + " download started.");
+            } catch {
+                setMessage(type === "png" ? "Couldn’t save the image. Try Save text." :
+                    "Download unavailable. Select the receipt above to copy it.");
+            } finally {
+                if (active.current) setSaving(false);
+            }
+        }
+        return el("section", { className: "counter-page keepsake", "aria-label": "Your souvenir" },
+            el("h1", null, "Demo receipt"),
+            el("article", { className: "keepsake-paper", "aria-label": shop + " receipt" },
+                el("canvas", { ref: seal, width: 156, height: 140, "aria-hidden": true }),
+                el("h2", null, shop),
+                el("p", { className: "keepsake-id" }, "Preview #" + receipt.number),
+                el("ul", null, receipt.lines.map((row, i) => el("li", { key: i },
+                    el("div", null, el("strong", null, row.label), row.detail && el("span", null, row.detail)),
+                    el("strong", null, row.amount)))),
+                el("h3", { className: "keepsake-due" }, "Total ", el("strong", null, money(receipt.total))),
+                el("p", { className: "keepsake-stamp" }, "Souvenir only. No order or payment.")),
+            el("div", { className: "keepsake-options" },
+                el("p", null, "Keep a picture of your visit or save the list as text."),
+                el("div", { className: "keepsake-formats" },
+                    button("Save receipt PNG", () => download("png"), { disabled: saving, className: "keepsake-save" }),
+                    button("Save text", () => download("txt"), { disabled: saving, className: "keepsake-text" })),
+                el("span", { role: "status" }, message),
+                el("div", { className: "keepsake-nav" },
+                    edit && button("Edit bag", edit, { className: "counter-link" }),
+                    button("Return to the shop", leave, { className: "counter-link" }))));
+    }
+
+
     function TreatDetails({ product, products, photo, selected, save, add, announce, countInBag, summary, description }) {
         const [size, changeSize] = useState(defaultSize(product));
         const [quantity, setQuantity] = useState(1);
@@ -202,21 +390,19 @@ window.createStorefrontCounter = function ({ React, useShop, getLine, defaultSiz
                     : el("p", null, "Nothing here yet. ", link("/menu", "See the full menu", "counter-link")));
         }
         function demoBag() {
+            if (receipt) return el(Receipt, {
+                key: receipt.number, shop: theme.brand.name, autumn, receipt,
+                edit: previous ? restore : null,
+                leave: () => {
+                    setPrevious(null);
+                    closeReceipt();
+                    window.location.hash = "/";
+                }
+            });
             const heading = title;
             return el("div", { className: "counter-page counter-bag" },
                 el("h1", null, heading),
                 el("p", null, "Demo only. No payment is taken and nothing is sent to a shop."),
-                receipt ? el("div", null,
-                    el("h2", null, "Preview #" + receipt.number),
-                    receipt.lines.map((row, i) => el("p", { key: i }, row.label, row.detail && " · " + row.detail, " · ", row.amount)),
-                    el("h2", null, "Total " + money(receipt.total)),
-                    el("div", { className: "counter-actions" },
-                        previous && button("Edit bag", restore, { className: "counter-link" }),
-                        button("Return to the shop", () => {
-                            setPrevious(null);
-                            closeReceipt();
-                            window.location.hash = "/";
-                        }, { className: "counter-add" }))) :
                 count ? el("div", null,
                     bag.map(row => el("article", { className: "counter-line", key: row.key },
                         el("div", null, el("h2", null, row.name), el("p", null, [row.detail, money(row.each) + " each"].filter(Boolean).join(" · "))),

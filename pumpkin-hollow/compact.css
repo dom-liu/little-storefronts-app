@@ -231,3 +231,58 @@
     .counter-window .counter-building {padding:3.5% 0 2%}
     .counter-window .counter-rotate[aria-pressed="false"] {top:0;bottom:auto;left:0;padding-inline:.5rem}
 }
+
+/* Keep the printed slip legible against the paper of either shop. */
+.counter .keepsake {
+    display:grid; max-width:1040px; align-items:center;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"ticket title" "ticket options";
+    gap:0 clamp(2rem,5vw,5rem);
+}
+#app .counter #main .keepsake h1 {
+    grid-area:title;align-self:end;text-align:left;
+    margin:0 0 1rem;font-size:clamp(2.7rem,5vw,4.4rem);text-wrap:balance;
+}
+.keepsake-options {grid-area:options;align-self:start;min-width:0;color:var(--text)}
+.keepsake-options [role="status"] {display:block;font-size:.93rem;line-height:1.5;min-height:1.5em}
+.keepsake-paper {
+    --ticket-ink:#1f335d; --ticket-accent:#38488c;
+    grid-area:ticket;min-width:0;color:var(--ticket-ink);background:#fffaf0;
+    padding:clamp(1.25rem,3vw,2rem);position:relative;text-align:center;
+    filter:drop-shadow(0 10px 14px rgb(31 24 10 / .09));
+    font-variant-numeric:tabular-nums;
+}
+.counter[data-storefront="pumpkin"] .keepsake-paper {--ticket-ink:#4d291d;--ticket-accent:#923811}
+.keepsake-paper::before,.keepsake-paper::after {
+    content:"";position:absolute;inset-inline:0;height:12px;top:-6px;
+    background:radial-gradient(circle closest-side,#fffaf0 93%,transparent) 0 0/12px 12px repeat-x;
+}
+.keepsake-paper::after {top:auto;bottom:-6px}
+.keepsake-paper canvas {width:4.8rem;height:auto;display:block;margin:0 auto .2rem}
+.counter .keepsake-paper h2 {margin:0;font:600 clamp(1.85rem,3.35vw,2.45rem)/1.12 var(--display);letter-spacing:-.04em;color:inherit;text-wrap:balance}
+.keepsake-id {font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding-top:.4rem;color:var(--ticket-accent)}
+.keepsake-paper ul {list-style:none;border-block:1px dashed var(--ticket-accent);padding:1.1rem 0;margin:1.35rem 0 1.1rem;display:grid;gap:.95rem}
+.keepsake-paper li,.keepsake-due {display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;text-align:left}
+.keepsake-paper li span {display:block;font-size:.93rem;color:var(--ticket-accent)}
+.keepsake-paper li > strong,.keepsake-due strong {max-width:40%;text-align:right}
+.keepsake-paper strong {font-weight:630}
+.keepsake-due {margin:0;color:inherit;font:600 1.72rem/1.17 var(--display);letter-spacing:-.032em}
+.keepsake-stamp {font-size:.93rem;color:var(--ticket-accent);margin-top:1.25rem}
+.keepsake-formats,.keepsake-nav {display:flex;gap:.8rem;flex-wrap:wrap}
+.keepsake-formats {margin:1.65rem 0 .5rem}
+.counter .keepsake-formats button {padding:.75rem 1rem;border-radius:.8rem;min-height:3rem;font-weight:620}
+.counter .keepsake-save {background:var(--accent);color:white;flex:auto}
+.counter .keepsake-save:focus-visible {outline-color:var(--ink)}
+.counter .keepsake-text {border:1px solid var(--line)}
+.keepsake-nav {justify-content:space-between;border-top:1px solid var(--line);margin-top:.75rem;padding-top:.6rem}
+@media(max-width:48rem) {
+    .counter .keepsake {grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "ticket" "options";max-width:490px;gap:1.4rem;padding-top:1.2rem}
+    #app .counter #main .keepsake h1 {font-size:2.25rem;text-align:center;margin:0}
+    .keepsake-paper canvas {width:3.65rem}
+    .keepsake-paper ul {margin:.9rem 0;padding:.85rem 0;gap:.65rem}
+    .keepsake-stamp {margin-top:.8rem}
+    .keepsake-options > p {font-size:.92rem}
+    .keepsake-formats {margin:1rem 0 .4rem;gap:.5rem}
+    .keepsake-nav {padding-top:.2rem;margin-top:.25rem}
+    .counter .keepsake-formats button {padding:.68rem .8rem}
+}
